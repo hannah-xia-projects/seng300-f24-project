@@ -36,7 +36,7 @@ public class CloudManager {
      * Initialize connection to the Cloud Service
      * @return boolean indicating successful connection
      */
-    public boolean initializeConncection(){
+    public boolean initializeConnection(){
         if(!isConnected){
             System.out.println("Cloud connection established successfully.");
             isConnected = true;
@@ -99,7 +99,7 @@ public class CloudManager {
         }
 
 
-        // if there is a game state and connected to the cloudx
+        // if there is a game state and connected to the cloud
         if (currentGameState == null) {
             return null;
         }
@@ -114,7 +114,7 @@ public class CloudManager {
      * @return boolean indicating successful sync
      */
 
-    public boolean syncPLayerData(List<UUID> playerIDS) {
+    public boolean syncPlayerData(List<UUID> playerIDS) {
 
 
     if (!isConnected) {
@@ -128,7 +128,7 @@ public class CloudManager {
 
     syncedPlayerIDs.clear();
     syncedPlayerIDs.addAll(playerIDS);
-    System.out.println("Syncrhonized " + playerIDS.size() + "player(s) to the cloud");
+    System.out.println("Synchronized " + playerIDS.size() + "player(s) to the cloud");
     return true;
 
 
@@ -141,7 +141,7 @@ public class CloudManager {
     public List<UUID> getSyncedPlayers() {
 
         if (!isConnected) {
-            System.err.println("Can't retrieve synced players. Please check your connection with the cloud");
+            System.out.println("Can't retrieve synced players. Please check your connection with the cloud");
             return new ArrayList<>();
         }
         
@@ -159,7 +159,7 @@ public class CloudManager {
     public boolean authenticateUser(String username, String password) {
 
         if (!isConnected) {
-            System.err.println("Can't authenticate user. Please check your connection with the cloud");
+            System.out.println("Can't authenticate user. Please check your connection with the cloud");
         }
         // simulate user authentication
         return true;        // since it is a stub, just return true
